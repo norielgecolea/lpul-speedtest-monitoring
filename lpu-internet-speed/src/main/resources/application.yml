@@ -1,0 +1,52 @@
+server:
+  port: 8080
+  servlet:
+    # Ignored when this WAR is deployed on external Tomcat; the context is the WAR name.
+    context-path: /internet-speed
+
+spring:
+  application:
+    name: lpu-internet-speed
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/internet_speed}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+app:
+  zone: ${APP_ZONE:Asia/Manila}
+  jwt:
+    secret: ${APP_JWT_SECRET:dev-only-change-this-secret-key-32b}
+    expiration-ms: ${APP_JWT_EXPIRATION_MS:28800000}
+  seed:
+    admin-username: ${APP_ADMIN_USERNAME:admin}
+    admin-password: ${APP_ADMIN_PASSWORD:ChangeMe123!}
+    agents:
+      - code: AGENT-01
+        name: Agent PC 1
+        location: Site 1
+        api-key: ${AGENT_01_KEY:dev-agent-01-change-me}
+      - code: AGENT-02
+        name: Agent PC 2
+        location: Site 2
+        api-key: ${AGENT_02_KEY:dev-agent-02-change-me}
+      - code: AGENT-03
+        name: Agent PC 3
+        location: Site 3
+        api-key: ${AGENT_03_KEY:dev-agent-03-change-me}
+
+logging:
+  config: classpath:log4j2.xml

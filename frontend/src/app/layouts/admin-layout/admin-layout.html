@@ -1,0 +1,84 @@
+<div class="min-h-screen">
+  <header class="flex items-center justify-between border-b border-red-900/10 bg-white px-4 py-3">
+    <div class="flex items-center gap-3">
+      <div class="flex h-9 w-9 items-center justify-center rounded-md bg-primary text-xs font-semibold text-white">
+        LPU
+      </div>
+      <div>
+        <p class="text-sm font-semibold leading-tight">Internet Speed</p>
+        <p class="text-xs text-neutral-500">Daily agent consolidation</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-4 text-sm">
+      <span class="text-neutral-600">{{ auth.user()?.username }}</span>
+      <button class="text-red-800" type="button" (click)="showPassword.set(!showPassword())">Password</button>
+      <button class="text-red-800" type="button" (click)="logout()">Log out</button>
+    </div>
+  </header>
+
+  @if (showPassword()) {
+    <form class="border-b border-neutral-200 bg-white px-4 py-3" (ngSubmit)="changePassword()">
+      <div class="mx-auto flex max-w-4xl flex-wrap items-end gap-3">
+        <label class="text-sm">
+          <span class="mb-1 block text-neutral-600">Current password</span>
+          <input
+            class="rounded-lg border border-neutral-300 px-3 py-2"
+            type="password"
+            name="currentPassword"
+            [ngModel]="currentPassword()"
+            (ngModelChange)="currentPassword.set($event)"
+          />
+        </label>
+        <label class="text-sm">
+          <span class="mb-1 block text-neutral-600">New password</span>
+          <input
+            class="rounded-lg border border-neutral-300 px-3 py-2"
+            type="password"
+            name="newPassword"
+            [ngModel]="newPassword()"
+            (ngModelChange)="newPassword.set($event)"
+          />
+        </label>
+        <button
+          class="rounded-lg bg-primary px-3 py-2 text-sm text-white disabled:opacity-60"
+          type="submit"
+          [disabled]="savingPassword()"
+        >
+          Update
+        </button>
+        @if (passwordMessage()) {
+          <p class="text-sm text-emerald-700">{{ passwordMessage() }}</p>
+        }
+        @if (passwordError()) {
+          <p class="text-sm text-red-700">{{ passwordError() }}</p>
+        }
+      </div>
+    </form>
+  }
+
+  <div class="flex flex-col md:flex-row">
+    <nav class="flex gap-2 border-b border-neutral-200 bg-white p-3 md:w-52 md:flex-col md:border-r md:border-b-0">
+      <a
+        routerLink="/dashboard"
+        routerLinkActive="bg-red-50 text-red-900"
+        class="rounded-md px-3 py-2 text-sm text-neutral-700"
+        >Dashboard</a
+      >
+      <a
+        routerLink="/reports"
+        routerLinkActive="bg-red-50 text-red-900"
+        class="rounded-md px-3 py-2 text-sm text-neutral-700"
+        >Reports</a
+      >
+      <a
+        routerLink="/agents"
+        routerLinkActive="bg-red-50 text-red-900"
+        class="rounded-md px-3 py-2 text-sm text-neutral-700"
+        >Agent PCs</a
+      >
+    </nav>
+    <main class="min-w-0 flex-1 p-4 md:p-6">
+      <router-outlet />
+    </main>
+  </div>
+</div>

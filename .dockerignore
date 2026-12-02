@@ -1,0 +1,8 @@
+.metadata
+.git
+frontend/node_modules
+frontend/dist
+frontend/.angular
+data
+**/target
+*.log

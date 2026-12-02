@@ -1,0 +1,47 @@
+<div class="flex min-h-screen items-center justify-center px-4 py-10">
+  <form
+    class="w-full max-w-md rounded-2xl border border-red-100 bg-white p-8 shadow-sm"
+    (ngSubmit)="onSubmit()"
+  >
+    <p class="text-xs font-semibold tracking-wide text-primary uppercase">
+      Lyceum of the Philippines University
+    </p>
+    <h1 class="mt-2 text-2xl font-semibold text-neutral-900">Internet Speed</h1>
+    <p class="mt-2 text-sm text-neutral-500">
+      Consolidated daily speed tests from the three agent PCs.
+    </p>
+
+    <label class="mt-6 block text-sm font-medium text-neutral-700" for="username">Username</label>
+    <input
+      id="username"
+      class="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 outline-none focus:border-primary"
+      name="username"
+      autocomplete="username"
+      [ngModel]="username()"
+      (ngModelChange)="username.set($event)"
+    />
+
+    <label class="mt-4 block text-sm font-medium text-neutral-700" for="password">Password</label>
+    <input
+      id="password"
+      class="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 outline-none focus:border-primary"
+      type="password"
+      name="password"
+      autocomplete="current-password"
+      [ngModel]="password()"
+      (ngModelChange)="password.set($event)"
+    />
+
+    @if (error()) {
+      <p class="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">{{ error() }}</p>
+    }
+
+    <button
+      class="mt-6 w-full rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-white disabled:opacity-60"
+      type="submit"
+      [disabled]="loading()"
+    >
+      {{ loading() ? 'Signing in…' : 'Sign in' }}
+    </button>
+  </form>
+</div>

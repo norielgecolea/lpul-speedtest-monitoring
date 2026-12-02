@@ -1,0 +1,92 @@
+<div class="mx-auto max-w-6xl">
+  <h1 class="text-xl font-semibold">Report history</h1>
+  <p class="mt-1 text-sm text-neutral-500">Every post from the agent PCs, including extra runs on the same day.</p>
+
+  <form class="mt-4 flex flex-wrap items-end gap-3" (ngSubmit)="load()">
+    <label class="text-sm">
+      <span class="mb-1 block text-neutral-600">From</span>
+      <input
+        class="rounded-lg border border-neutral-300 px-3 py-2"
+        type="date"
+        name="from"
+        [ngModel]="from()"
+        (ngModelChange)="from.set($event)"
+      />
+    </label>
+    <label class="text-sm">
+      <span class="mb-1 block text-neutral-600">To</span>
+      <input
+        class="rounded-lg border border-neutral-300 px-3 py-2"
+        type="date"
+        name="to"
+        [ngModel]="to()"
+        (ngModelChange)="to.set($event)"
+      />
+    </label>
+    <label class="text-sm">
+      <span class="mb-1 block text-neutral-600">Agent</span>
+      <select
+        class="rounded-lg border border-neutral-300 bg-white px-3 py-2"
+        name="agentCode"
+        [ngModel]="agentCode()"
+        (ngModelChange)="agentCode.set($event)"
+      >
+        <option value="">All agents</option>
+        @for (agent of agents(); track agent.id) {
+          <option [value]="agent.code">{{ agent.code }}</option>
+        }
+      </select>
+    </label>
+    <button class="rounded-lg bg-primary px-3 py-2 text-sm text-white" type="submit">
+      {{ loading() ? 'Loading…' : 'Apply' }}
+    </button>
+  </form>
+
+  @if (error()) {
+    <p class="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">{{ error() }}</p>
+  }
+
+  <div class="mt-4 overflow-x-auto rounded-xl border border-neutral-200 bg-white">
+    <table class="min-w-full text-left text-sm">
+      <thead class="border-b border-neutral-200 text-xs tracking-wide text-neutral-500 uppercase">
+        <tr>
+          <th class="px-3 py-2 font-medium">When</th>
+          <th class="px-3 py-2 font-medium">Agent</th>
+          <th class="px-3 py-2 font-medium">Down</th>
+          <th class="px-3 py-2 font-medium">Up</th>
+          <th class="px-3 py-2 font-medium">Ping</th>
+          <th class="px-3 py-2 font-medium">ISP</th>
+          <th class="px-3 py-2 font-medium">Server</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.id) {
+          <tr class="border-b border-neutral-100 last:border-0">
+            <td class="px-3 py-2 whitespace-nowrap">{{ formatWhen(row.testedAt) }}</td>
+            <td class="px-3 py-2">
+              <span class="font-medium">{{ row.agentCode }}</span>
+              <span class="block text-xs text-neutral-500">{{ row.agentName }}</span>
+            </td>
+            <td class="px-3 py-2 whitespace-nowrap">{{ formatMbps(row.downloadMbps) }} Mbps</td>
+            <td class="px-3 py-2 whitespace-nowrap">{{ formatMbps(row.uploadMbps) }} Mbps</td>
+            <td class="px-3 py-2 whitespace-nowrap">{{ formatMs(row.pingMs) }} ms</td>
+            <td class="px-3 py-2">{{ row.isp || '—' }}</td>
+            <td class="px-3 py-2">
+              @if (row.resultUrl) {
+                <a class="text-red-800 underline" [href]="row.resultUrl" target="_blank" rel="noreferrer">
+                  {{ row.serverName || 'Result' }}
+                </a>
+              } @else {
+                {{ row.serverName || '—' }}
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td class="px-3 py-6 text-neutral-500" colspan="7">No speed tests in this range.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

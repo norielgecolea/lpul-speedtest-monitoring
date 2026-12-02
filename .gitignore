@@ -1,0 +1,10 @@
+target/
+logs/
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+data/postgres-data/
+data/tomcat/
+.env
+*.log
+.metadata/
